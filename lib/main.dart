@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'viewmodels/device_viewmodel.dart';
 import 'views/device_grid_view.dart';
+import 'edit/edit.dart';
 
 void main() {
   runApp(const MyApp());
@@ -27,8 +28,37 @@ class MyApp extends StatelessWidget {
   }
 }
 
+class DeviceGridViewWithPostButton extends StatelessWidget {
+  const DeviceGridViewWithPostButton({super.key});
 
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: const DeviceGridView(),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () async {
+          final editDevice = EditDevice();
 
+          await editDevice.addDevice({
+            "name": "Apple MacBook Pro 16",
+            "data": {
+              "year": 2019,
+              "price": 1849.99,
+              "CPU model": "Intel Core i9",
+              "Hard disk size": "1 TB"
+            }
+          });
+
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text("Data berhasil dikirim ke API!")),
+          );
+        },
+        icon: const Icon(Icons.cloud_upload),
+        label: const Text("POST Device"),
+      ),
+    );
+  }
+}
 
 
 

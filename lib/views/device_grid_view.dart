@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../viewmodels/device_viewmodel.dart';
 import '../models/device_model.dart';
+import '../buttom/buttom.dart';
+
 
 class DeviceGridView extends StatefulWidget {
   const DeviceGridView({super.key});
@@ -36,6 +38,9 @@ class _DeviceGridViewState extends State<DeviceGridView> {
           ),
         ],
       ),
+
+      floatingActionButton: const DeviceActionButtons(),
+
       body: Consumer<DeviceViewModel>(
         builder: (context, viewModel, child) {
           if (viewModel.isLoading) {
